@@ -6,11 +6,11 @@ import { GUEST_EMAIL, GUEST_PASSWORD } from '@/lib/config'
  * Keepalive endpoint — GET /api/keepalive
  *
  * Supabase 무료 플랜은 한 주 동안 DB 활동이 적으면 프로젝트를 멈춘다.
- * 문서 기준은 "하루에 요청 몇 번"이라, Vercel Cron(Hobby 는 하루 1회)만으로는 모자라
- * 외부 예약 서비스가 4시간마다 이 주소를 부른다. Vercel Cron 은 예비로 남긴다.
+ * 문서 기준은 "하루에 요청 몇 번"이다. Vercel Hobby 의 cron 은 한 작업이 하루 1회까지라,
+ * vercel.json 에 4시간 간격(UTC 0·4·8·12·16·20시)으로 같은 주소의 작업 6개를 걸었다.
  *
  * 실제 방문자와 같은 길(게스트 로그인 → 일정 읽기)을 밟으므로,
- * 프로젝트가 멈췄거나 게스트 로그인이 깨지면 500 을 돌려줘 예약 서비스가 실패로 알린다.
+ * 프로젝트가 멈췄거나 게스트 로그인이 깨지면 500 을 돌려준다(Vercel cron 로그에서 실패로 보인다).
  */
 export const dynamic = 'force-dynamic'
 
