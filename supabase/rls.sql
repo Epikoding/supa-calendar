@@ -4,6 +4,7 @@
 -- ============================================
 -- 5명 이하 내부 팀 전용이므로 간단한 정책:
 --   - authenticated 사용자: 전체 CRUD
+--   - 단, 데모 게스트(guest@gmail.com)는 읽기만 (파일 끝 「게스트 데모 계정」 절)
 --   - anon 사용자: 읽기만 허용 (개발 중 편의, 나중에 제거 가능)
 -- ============================================
 
@@ -182,3 +183,145 @@ CREATE POLICY "Anon can read attendance"
   ON attendance FOR SELECT TO anon USING (true);
 CREATE POLICY "Anon can read attendance_members"
   ON attendance_members FOR SELECT TO anon USING (true);
+
+-- ============================================
+-- 게스트 데모 계정 — 읽기 전용
+-- README 에 공개된 guest@gmail.com 은 누구나 로그인하므로 쓰기를 막는다.
+-- 위의 쓰기 정책에 게스트 제외 조건을 덧붙인다.
+-- ============================================
+
+-- brands
+ALTER POLICY "Authenticated users can insert brands" ON brands
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update brands" ON brands
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete brands" ON brands
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- members
+ALTER POLICY "Authenticated users can insert members" ON members
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update members" ON members
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete members" ON members
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- projects
+ALTER POLICY "Authenticated users can insert projects" ON projects
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update projects" ON projects
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete projects" ON projects
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- project_roles
+ALTER POLICY "Authenticated users can insert project_roles" ON project_roles
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update project_roles" ON project_roles
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete project_roles" ON project_roles
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- project_members
+ALTER POLICY "Authenticated users can insert project_members" ON project_members
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update project_members" ON project_members
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete project_members" ON project_members
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- schedule
+ALTER POLICY "Authenticated users can insert schedule" ON schedule
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update schedule" ON schedule
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete schedule" ON schedule
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- schedule_assignees
+ALTER POLICY "Authenticated users can insert schedule_assignees" ON schedule_assignees
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update schedule_assignees" ON schedule_assignees
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete schedule_assignees" ON schedule_assignees
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- scenarios
+ALTER POLICY "Authenticated users can insert scenarios" ON scenarios
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update scenarios" ON scenarios
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete scenarios" ON scenarios
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- scenario_schedules
+ALTER POLICY "Authenticated users can insert scenario_schedules" ON scenario_schedules
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update scenario_schedules" ON scenario_schedules
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete scenario_schedules" ON scenario_schedules
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- attendance
+ALTER POLICY "Authenticated users can insert attendance" ON attendance
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update attendance" ON attendance
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete attendance" ON attendance
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- attendance_members
+ALTER POLICY "Authenticated users can insert attendance_members" ON attendance_members
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update attendance_members" ON attendance_members
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete attendance_members" ON attendance_members
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- keyword_highlights
+ALTER POLICY "Authenticated users can insert keyword_highlights" ON keyword_highlights
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update keyword_highlights" ON keyword_highlights
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete keyword_highlights" ON keyword_highlights
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- project_links
+ALTER POLICY "Authenticated users can insert project_links" ON project_links
+  WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can update project_links" ON project_links
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com') WITH CHECK ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+ALTER POLICY "Authenticated users can delete project_links" ON project_links
+  USING ((auth.jwt() ->> 'email') <> 'guest@gmail.com');
+
+-- ============================================
+-- 게스트 데모 계정 — 비밀번호·이메일 잠금
+-- 게스트가 API 로 비밀번호나 이메일을 바꾸면 다음 방문자가 로그인하지 못한다.
+-- 바꾸기 요청은 성공으로 응답되지만 DB 값은 그대로 남는다.
+-- 게스트 비밀번호를 직접 바꿔야 할 때는 잠시 끈다:
+--   ALTER TABLE auth.users DISABLE TRIGGER protect_guest_account;
+--   (변경 후) ALTER TABLE auth.users ENABLE TRIGGER protect_guest_account;
+-- ============================================
+CREATE OR REPLACE FUNCTION public.protect_guest_account()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
+BEGIN
+  IF old.email = 'guest@gmail.com' THEN
+    new.encrypted_password := old.encrypted_password;
+    new.email := old.email;
+    new.email_change := old.email_change;
+    new.email_change_token_new := old.email_change_token_new;
+    new.email_change_token_current := old.email_change_token_current;
+    new.email_change_confirm_status := old.email_change_confirm_status;
+  END IF;
+  RETURN new;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.protect_guest_account() FROM public, anon, authenticated;
+
+DROP TRIGGER IF EXISTS protect_guest_account ON auth.users;
+CREATE TRIGGER protect_guest_account
+  BEFORE UPDATE ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.protect_guest_account();
